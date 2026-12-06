@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<!-- HEY YOU YEAH YOU CHANGE THE LINK AT LINE 175!!!! -->
+<!-- HEY YOU YEAH YOU CHANGE THE LINK AT LINE 175!!!! -->
+<!-- HEY YOU YEAH YOU CHANGE THE LINK AT LINE 175!!!! -->
+<!-- HEY YOU YEAH YOU CHANGE THE LINK AT LINE 175!!!! -->
+<!-- HEY YOU YEAH YOU CHANGE THE LINK AT LINE 175!!!! -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Study Space — Biology</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #182338;
+      background: #f5f7fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    button { font: inherit; }
+
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 6vw, 88px);
+      background: rgba(255, 255, 255, .9);
+      border-bottom: 1px solid #e8ebf2;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #e9f5ef; color: #23845b; font-size: 19px; }
+    .top-label { color: #7b8495; font-size: .9rem; }
+
+    main { width: min(100% - 36px, 820px); margin: 58px auto 32px; }
+    .eyebrow { margin: 0 0 10px; color: #25825c; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.8rem); letter-spacing: -.055em; }
+    .intro { margin: 12px 0 30px; color: #6d7788; line-height: 1.6; }
+
+    .study-panel { padding: clamp(20px, 5vw, 38px); border: 1px solid #e7eaf0; border-radius: 22px; background: #fff; box-shadow: 0 16px 45px rgba(36, 53, 80, .07); }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .deck-name { color: #667185; font-size: .9rem; font-weight: 650; }
+    .counter { color: #778194; font-size: .88rem; font-variant-numeric: tabular-nums; }
+    .progress-track { height: 6px; margin-bottom: 24px; overflow: hidden; border-radius: 99px; background: #edf0f5; }
+    .progress-bar { width: 20%; height: 100%; border-radius: inherit; background: #37a875; transition: width .25s ease; }
+
+    .flashcard {
+      width: 100%; min-height: 270px; padding: 35px 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 1px solid #dceee5; border-radius: 18px;
+      background: linear-gradient(145deg, #f5fbf7, #edf7f1);
+      color: #1f3a2d; text-align: center; cursor: pointer;
+      transition: transform .18s ease, background .2s ease;
+    }
+    .flashcard:hover { transform: translateY(-2px); }
+    .flashcard:focus-visible, .controls button:focus-visible, .secret-link:focus-visible { outline: 3px solid #25825c; outline-offset: 3px; }
+    .card-hint { margin: 0 0 15px; color: #648071; font-size: .76rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+    .card-text { margin: 0; max-width: 600px; font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.35; font-weight: 730; letter-spacing: -.035em; }
+    .card-subhint { margin: 22px 0 0; color: #84968b; font-size: .84rem; }
+
+    .controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 23px; }
+    .controls button { min-height: 46px; padding: 0 18px; border: 1px solid #e1e5ec; border-radius: 12px; background: #fff; color: #364258; font-weight: 650; cursor: pointer; transition: background .18s, border-color .18s, transform .18s; }
+    .controls button:hover { border-color: #b9d9c8; background: #f5fbf7; }
+    .controls .primary { border-color: #25825c; background: #25825c; color: white; }
+    .controls .primary:hover { background: #1e704e; }
+    .controls .shuffle { padding: 0 14px; color: #657186; }
+    .footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; color: #929aaa; font-size: .82rem; }
+    .secret-link { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: #aab1bd; font-size: 17px; cursor: pointer; }
+    .secret-link:hover { background: #edf1f5; color: #647186; }
+
+    .learning-section { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+    .learning-card { padding: 24px; border: 1px solid #e7eaf0; border-radius: 18px; background: #fff; }
+    .learning-card h2 { margin: 0 0 8px; font-size: 1.08rem; letter-spacing: -.025em; }
+    .learning-card > p { margin: 0 0 16px; color: #778194; font-size: .9rem; line-height: 1.5; }
+    .goal-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .goal-list li { display: flex; align-items: flex-start; gap: 10px; color: #465268; font-size: .9rem; line-height: 1.45; }
+    .goal-check { flex: 0 0 21px; display: grid; place-items: center; width: 21px; height: 21px; border-radius: 7px; background: #e9f5ef; color: #25825c; font-size: .75rem; font-weight: 800; }
+    .quiz-options { display: grid; gap: 8px; }
+    .quiz-option { padding: 10px 12px; border: 1px solid #e1e5ec; border-radius: 10px; background: #fff; color: #364258; text-align: left; cursor: pointer; transition: background .18s, border-color .18s; }
+    .quiz-option:hover:not(:disabled) { border-color: #b9d9c8; background: #f5fbf7; }
+    .quiz-option:focus-visible { outline: 3px solid #25825c; outline-offset: 2px; }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-option.correct { border-color: #37a875; background: #edf8f1; color: #1f704d; }
+    .quiz-option.incorrect { border-color: #e4b4ad; background: #fff5f3; color: #9d4237; }
+    .quiz-feedback { min-height: 1.4em; margin: 12px 0 0 !important; color: #25825c !important; font-weight: 650; }
+
+    @media (max-width: 520px) {
+      .learning-section { grid-template-columns: 1fr; }
+      .learning-card { padding: 20px; }
+    }
+
+    @media (max-width: 520px) {
+      .topbar { height: 62px; }
+      main { margin-top: 38px; }
+      .flashcard { min-height: 240px; }
+      .controls { gap: 8px; }
+      .controls button { padding: 0 12px; font-size: .9rem; }
+      .controls .shuffle { padding: 0 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Study Space</span></div>
+    <span class="top-label">Your learning, at your pace</span>
+  </header>
+
+  <main>
+    <p class="eyebrow">Biology · Quick review</p>
+    <h1>Let’s make it stick.</h1>
+    <p class="intro">A few focused minutes can make a big difference. Tap a card to reveal the answer.</p>
+
+    <section class="study-panel" aria-label="Biology flashcards">
+      <div class="panel-top">
+        <span class="deck-name">Cell biology essentials</span>
+        <span class="counter" id="counter" aria-live="polite">1 / 5</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Flashcard progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progress-track">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <button class="flashcard" id="flashcard" type="button" aria-label="Show answer">
+        <span class="card-hint" id="card-hint">Question</span>
+        <span class="card-text" id="card-text">What is the basic unit of life?</span>
+        <span class="card-subhint" id="card-subhint">Tap to flip</span>
+      </button>
+
+      <div class="controls" aria-label="Flashcard controls">
+        <button type="button" id="previous" aria-label="Previous card">← Previous</button>
+        <button type="button" id="flip" class="primary">Show answer</button>
+        <button type="button" id="next" aria-label="Next card">Next →</button>
+        <button type="button" id="shuffle" class="shuffle" aria-label="Shuffle cards" title="Shuffle">⤨</button>
+      </div>
+    </section>
+
+    <section class="learning-section" aria-label="More biology study activities">
+      <article class="learning-card">
+        <h2>What you’ll learn</h2>
+        <p>Build a clear picture of how cells work.</p>
+        <ul class="goal-list">
+          <li><span class="goal-check" aria-hidden="true">✓</span><span>Identify key cell structures and their jobs.</span></li>
+          <li><span class="goal-check" aria-hidden="true">✓</span><span>Explain how cells make and use energy.</span></li>
+          <li><span class="goal-check" aria-hidden="true">✓</span><span>Connect DNA to inherited information.</span></li>
+        </ul>
+      </article>
+      <article class="learning-card">
+        <h2>Quick knowledge check</h2>
+        <p>Which organelle releases energy from food?</p>
+        <div class="quiz-options" role="group" aria-label="Choose the correct organelle">
+          <button class="quiz-option" type="button" data-correct="false">Nucleus</button>
+          <button class="quiz-option" type="button" data-correct="true">Mitochondrion</button>
+          <button class="quiz-option" type="button" data-correct="false">Ribosome</button>
+        </div>
+        <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <div class="footer">
+      <span>Tip: use ← and → to move between cards, or Space to flip.</span>
+      <button class="secret-link" id="secret-link" type="button" aria-label="Open resource" title="Open resource">↗</button>
+    </div>
+  </main>
+<!-- HEY YOU YEAH YOU CHANGE THE LINK HERE AT LINE 175!!!! -->
+<!-- HEY YOU YEAH YOU CHANGE THE LINK HERE AT LINE 175!!!! -->
+<!-- HEY YOU YEAH YOU CHANGE THE LINK HERE AT LINE 175!!!! -->
+<!-- HEY YOU YEAH YOU CHANGE THE LINK HERE AT LINE 175!!!! -->
+<!-- HEY YOU YEAH YOU CHANGE THE LINK HERE AT LINE 175!!!! -->
+  <script>
+    const targetUrl = "https://example.com";
+    const cards = [
+      { question: "What is the basic unit of life?", answer: "The cell — the smallest structure capable of carrying out life’s functions." },
+      { question: "Which organelle is known as the cell’s powerhouse?", answer: "The mitochondrion, where most cellular respiration and ATP production take place." },
+      { question: "What does DNA stand for?", answer: "Deoxyribonucleic acid — the molecule that stores hereditary information." },
+      { question: "Where does photosynthesis happen in plant cells?", answer: "In chloroplasts, which contain the light-absorbing pigment chlorophyll." },
+      { question: "What is the cell membrane’s main job?", answer: "It selectively controls what enters and leaves the cell." }
+    ];
+
+    let current = 0;
+    let showingAnswer = false;
+    const cardButton = document.getElementById("flashcard");
+    const cardText = document.getElementById("card-text");
+    const cardHint = document.getElementById("card-hint");
+    const cardSubhint = document.getElementById("card-subhint");
+    const flipButton = document.getElementById("flip");
+    const counter = document.getElementById("counter");
+    const progressTrack = document.getElementById("progress-track");
+    const progressBar = document.getElementById("progress-bar");
+
+    function renderCard() {
+      const card = cards[current];
+      cardText.textContent = showingAnswer ? card.answer : card.question;
+      cardHint.textContent = showingAnswer ? "Answer" : "Question";
+      cardSubhint.textContent = showingAnswer ? "Tap to see question" : "Tap to flip";
+      flipButton.textContent = showingAnswer ? "Show question" : "Show answer";
+      cardButton.setAttribute("aria-label", showingAnswer ? "Show question" : "Show answer");
+      counter.textContent = `${current + 1} / ${cards.length}`;
+      progressTrack.setAttribute("aria-valuenow", String(current + 1));
+      progressBar.style.width = `${((current + 1) / cards.length) * 100}%`;
+    }
+
+    function flipCard() {
+      showingAnswer = !showingAnswer;
+      renderCard();
+    }
+
+    function changeCard(direction) {
+      current = (current + direction + cards.length) % cards.length;
+      showingAnswer = false;
+      renderCard();
+    }
+
+    cardButton.addEventListener("click", flipCard);
+    flipButton.addEventListener("click", flipCard);
+    document.getElementById("previous").addEventListener("click", () => changeCard(-1));
+    document.getElementById("next").addEventListener("click", () => changeCard(1));
+    document.getElementById("shuffle").addEventListener("click", () => {
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      current = 0;
+      showingAnswer = false;
+      renderCard();
+    });
+    document.getElementById("secret-link").addEventListener("click", () => {
+      const newTab = window.open("about:blank", "_blank");
+      if (!newTab) return;
+
+      newTab.document.open();
+      newTab.document.write(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home - Classroom</title>
+  <style>html, body, iframe { width: 100%; height: 100%; margin: 0; border: 0; } iframe { display: block; }</style>
+</head>
+<body><iframe src="${targetUrl}" title="Classroom"></iframe></body>
+</html>`);
+      newTab.document.close();
+    });
+    const quizFeedback = document.getElementById("quiz-feedback");
+    document.querySelectorAll(".quiz-option").forEach((option) => {
+      option.addEventListener("click", () => {
+        const isCorrect = option.dataset.correct === "true";
+        option.classList.add(isCorrect ? "correct" : "incorrect");
+        document.querySelectorAll(".quiz-option").forEach((answer) => {
+          answer.disabled = true;
+        });
+        quizFeedback.textContent = isCorrect
+          ? "Correct! Mitochondria help release usable energy from food."
+          : "Not quite. Mitochondria help release usable energy from food.";
+      });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.target instanceof HTMLButtonElement) return;
+      if (event.key === "ArrowLeft") changeCard(-1);
+      if (event.key === "ArrowRight") changeCard(1);
+      if (event.code === "Space") {
+        event.preventDefault();
+        flipCard();
+      }
+    });
+
+    renderCard();
+  </script>
+</body>
+</html>
