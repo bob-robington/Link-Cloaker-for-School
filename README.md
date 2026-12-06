@@ -1,7 +1,7 @@
 # Link Cloaker for School
 Template to cloak pages from GoGuardian you can set the link to whatever you like and it can be staticly hosted
 ## Insructions
-1. You must Copy and Paste code into an html editor or download and upload it<a href="https://github.com/bob-robington/Link-Cloaker-for-School/blob/main/index.html" 
+1. You must Copy and Paste the html code into an html editor or download and upload it<a href="https://github.com/bob-robington/Link-Cloaker-for-School/blob/main/index.html" 
    style="display:inline-block;padding:10px 16px;background:#007bff;color:white;
           border-radius:6px;text-decoration:none;">
 from here
